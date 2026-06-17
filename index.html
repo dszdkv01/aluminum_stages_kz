@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Получение алюминия из бокситов • Казахстан • 9 класс</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #0ea5e9;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+
+        .stage-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .stage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .stage-number {
+            transition: all 0.3s ease;
+        }
+
+        .stage-card.active .stage-number {
+            background-color: #0ea5e9;
+            color: white;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+        }
+
+        .modal {
+            animation: modalPop 0.3s ease forwards;
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .process-step {
+            transition: all 0.4s ease;
+        }
+
+        .chemical-equation {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            background-color: #0f172a;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 4px solid #0ea5e9;
+        }
+
+        .timeline-dot {
+            transition: all 0.3s ease;
+        }
+
+        .fact-badge {
+            background: linear-gradient(135deg, #0ea5e9, #0284c8);
+        }
+
+        .industrial-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200">
+    <!-- Navbar -->
+    <nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-sky-500 rounded-2xl flex items-center justify-center">
+                    <i class="fa-solid fa-industry text-white text-2xl"></i>
+                </div>
+                <div>
+                    <span class="font-semibold text-2xl tracking-tight">Химия 9</span>
+                    <span class="text-sky-400 font-medium">• РК</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-x-4 text-sm">
+                <div class="px-4 py-1.5 bg-slate-900 border border-slate-700 rounded-3xl text-slate-400 flex items-center gap-x-2">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>9 класс • Стандарт 9.4.2.6</span>
+                </div>
+                <div class="hidden md:flex items-center gap-x-2 text-emerald-400">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span class="text-sm font-medium">Готово к уроку</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="max-w-7xl mx-auto px-6 pt-12 pb-8">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-3xl bg-slate-900 border border-slate-700 mb-4">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="text-emerald-400 text-sm font-semibold tracking-wider">КАЗАХСТАНСКАЯ МЕТАЛЛУРГИЯ</span>
+                </div>
+                
+                <h1 class="text-6xl lg:text-6xl font-semibold tracking-tighter heading-font leading-none mb-4">
+                    Как получают<br>алюминий из бокситов<br>
+                    <span class="text-sky-400">в Казахстане</span>
+                </h1>
+                
+                <p class="text-xl text-slate-400 max-w-lg">
+                    Интерактивная модель технологического процесса для 9 класса. 
+                    От карьера в Костанайской области до готового металла в Павлодаре.
+                </p>
+                
+                <div class="flex items-center gap-x-4 mt-8">
+                    <button onclick="startProcessSimulation()"
+                            class="px-8 py-4 bg-sky-500 hover:bg-sky-600 transition-colors text-white font-semibold rounded-3xl flex items-center gap-x-3 shadow-lg shadow-sky-500/30">
+                        <i class="fa-solid fa-play mr-1"></i>
+                        <span>Запустить симуляцию процесса</span>
+                    </button>
+                    
+                    <button onclick="document.getElementById('stages').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-6 py-4 border border-slate-700 hover:bg-slate-900 transition-colors font-medium rounded-3xl flex items-center gap-x-2">
+                        <span>Смотреть стадии</span>
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-x-6 mt-6 text-sm text-slate-500">
+                    <div class="flex items-center gap-x-1.5">
+                        <i class="fa-solid fa-map-marker-alt text-sky-400"></i>
+                        <span>Костанайская обл. → Павлодар</span>
+                    </div>
+                    <div>~1.4 млн т глинозёма в год</div>
+                </div>
+            </div>
+            
+            <!-- Hero visual -->
+            <div class="hidden lg:block relative w-full max-w-md">
+                <div class="bg-slate-900 border border-slate-700 rounded-3xl p-6 shadow-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <div class="text-emerald-400 text-xs font-bold tracking-widest">АО «АЛЮМИНИЙ КАЗАХСТАНА» + КЭЗ</div>
+                            <div class="text-2xl font-semibold">Павлодар</div>
+                        </div>
+                        <i class="fa-solid fa-industry text-4xl text-sky-400/70"></i>
+                    </div>
+                    
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                            <span class="text-slate-400">Производство глинозёма</span>
+                            <span class="font-mono text-emerald-400 font-semibold">1 400 000 т/год</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-slate-400">Первичный алюминий</span>
+                            <span class="font-mono text-emerald-400 font-semibold">250 000 т/год</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5">
+                <div class="text-sky-400 text-xs font-bold tracking-widest mb-1">МЕСТОРОЖДЕНИЯ</div>
+                <div class="text-3xl font-semibold">Аркалык + Лисаковск</div>
+                <div class="text-slate-500 text-sm mt-1">Костанайская область</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5">
+                <div class="text-sky-400 text-xs font-bold tracking-widest mb-1">ПРОИЗВОДСТВО</div>
+                <div class="text-3xl font-semibold">Павлодар</div>
+                <div class="text-slate-500 text-sm mt-1">Глинозём + электролиз</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5">
+                <div class="text-sky-400 text-xs font-bold tracking-widest mb-1">МЕТОД</div>
+                <div class="text-3xl font-semibold">Байера + Холла-Эру</div>
+                <div class="text-slate-500 text-sm mt-1">Гидро- и электрометаллургия</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5">
+                <div class="text-sky-400 text-xs font-bold tracking-widest mb-1">ЭКСПОРТ</div>
+                <div class="text-3xl font-semibold">20+ стран</div>
+                <div class="text-slate-500 text-sm mt-1">Высококачественный Al</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stages Section -->
+    <div id="stages" class="max-w-7xl mx-auto px-6 pt-16 pb-12">
+        <div class="flex items-end justify-between mb-8">
+            <div>
+                <span class="text-sky-400 font-semibold text-sm tracking-[2px]">ТЕХНОЛОГИЧЕСКАЯ ЦЕПОЧКА</span>
+                <h2 class="text-4xl font-semibold tracking-tight">3 основные стадии</h2>
+            </div>
+            <div class="text-right hidden md:block">
+                <div class="text-xs text-slate-500">Нажмите на карточку,<br>чтобы узнать подробности</div>
+            </div>
+        </div>
+
+        <!-- Stages Grid -->
+        <div class="grid md:grid-cols-3 gap-6">
+            
+            <!-- Stage 1 -->
+            <div onclick="showStageModal(1)" 
+                 class="stage-card group bg-slate-900 border border-slate-700 hover:border-sky-500/50 rounded-3xl p-7 cursor-pointer flex flex-col h-full">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="stage-number w-11 h-11 flex items-center justify-center bg-slate-800 group-hover:bg-sky-500 transition-colors text-sky-400 group-hover:text-white font-bold text-2xl rounded-2xl">1</div>
+                    <i class="fa-solid fa-mountain text-4xl text-amber-400/70 group-hover:text-amber-400 transition-colors"></i>
+                </div>
+                
+                <h3 class="font-semibold text-2xl mb-3">Добыча бокситов</h3>
+                <p class="text-slate-400 flex-1">Открытая разработка месторождений в Костанайской области. Боксит — основная руда алюминия.</p>
+                
+                <div class="mt-6 pt-5 border-t border-slate-800 flex items-center justify-between text-sm">
+                    <div>
+                        <span class="text-amber-400 font-medium">Аркалык • Лисаковск</span>
+                    </div>
+                    <div class="px-3 py-1 bg-slate-800 rounded-2xl text-xs">Открытый карьер</div>
+                </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div onclick="showStageModal(2)" 
+                 class="stage-card group bg-slate-900 border border-slate-700 hover:border-emerald-500/50 rounded-3xl p-7 cursor-pointer flex flex-col h-full">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="stage-number w-11 h-11 flex items-center justify-center bg-slate-800 group-hover:bg-emerald-500 transition-colors text-emerald-400 group-hover:text-white font-bold text-2xl rounded-2xl">2</div>
+                    <i class="fa-solid fa-flask text-4xl text-emerald-400/70 group-hover:text-emerald-400 transition-colors"></i>
+                </div>
+                
+                <h3 class="font-semibold text-2xl mb-3">Получение глинозёма</h3>
+                <p class="text-slate-400 flex-1">Химическая переработка бокситов по методу Байера на Павлодарском алюминиевом заводе.</p>
+                
+                <div class="mt-6 pt-5 border-t border-slate-800 flex items-center justify-between text-sm">
+                    <div>
+                        <span class="text-emerald-400 font-medium">Павлодарский завод</span>
+                    </div>
+                    <div class="px-3 py-1 bg-slate-800 rounded-2xl text-xs">Метод Байера</div>
+                </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div onclick="showStageModal(3)" 
+                 class="stage-card group bg-slate-900 border border-slate-700 hover:border-violet-500/50 rounded-3xl p-7 cursor-pointer flex flex-col h-full">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="stage-number w-11 h-11 flex items-center justify-center bg-slate-800 group-hover:bg-violet-500 transition-colors text-violet-400 group-hover:text-white font-bold text-2xl rounded-2xl">3</div>
+                    <i class="fa-solid fa-bolt-lightning text-4xl text-violet-400/70 group-hover:text-violet-400 transition-colors"></i>
+                </div>
+                
+                <h3 class="font-semibold text-2xl mb-3">Электролиз алюминия</h3>
+                <p class="text-slate-400 flex-1">Электролитическое восстановление глинозёма на Казахстанском электролизном заводе (КЭЗ).</p>
+                
+                <div class="mt-6 pt-5 border-t border-slate-800 flex items-center justify-between text-sm">
+                    <div>
+                        <span class="text-violet-400 font-medium">КЭЗ, Павлодар</span>
+                    </div>
+                    <div class="px-3 py-1 bg-slate-800 rounded-2xl text-xs">Процесс Холла-Эру</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why important -->
+    <div class="max-w-7xl mx-auto px-6 pb-16">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-10">
+            <div class="grid md:grid-cols-12 gap-y-8 items-center">
+                <div class="md:col-span-5">
+                    <div class="uppercase tracking-[3px] text-xs font-bold text-sky-400 mb-3">ПОЧЕМУ ЭТО ВАЖНО</div>
+                    <h3 class="text-3xl font-semibold tracking-tight">Алюминий — металл будущего</h3>
+                    <p class="mt-3 text-slate-400">Казахстан входит в число стран, производящих первичный алюминий высокого качества, зарегистрированный на Лондонской бирже металлов.</p>
+                </div>
+                
+                <div class="md:col-span-7">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-slate-950 rounded-2xl p-5">
+                            <div class="text-emerald-400 text-sm">Лёгкий и прочный</div>
+                            <div class="text-xl font-semibold mt-2">В 3 раза легче стали</div>
+                            <div class="text-xs text-slate-500 mt-4">Самолёты, автомобили, упаковка</div>
+                        </div>
+                        <div class="bg-slate-950 rounded-2xl p-5">
+                            <div class="text-emerald-400 text-sm">Не подвержен коррозии</div>
+                            <div class="text-xl font-semibold mt-2">Не ржавеет</div>
+                            <div class="text-xs text-slate-500 mt-4">Банки, фольга, окна, провода</div>
+                        </div>
+                        <div class="bg-slate-950 rounded-2xl p-5">
+                            <div class="text-emerald-400 text-sm">Высокая проводимость</div>
+                            <div class="text-xl font-semibold mt-2">Отличный проводник</div>
+                            <div class="text-xs text-slate-500 mt-4">Линии электропередач, электроника</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-8">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500 gap-y-3">
+            <div>
+                Создано для уроков химии 9 класса • Республика Казахстан • Стандарт 9.4.2.6
+            </div>
+            <div class="flex items-center gap-x-5">
+                <span>ССГПО • Алюминий Казахстана • КЭЗ (ERG)</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Modal 1: Добыча бокситов -->
+    <div id="modal-1" onclick="if (event.target.id === 'modal-1') hideModal(1)" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full overflow-hidden">
+            <div class="px-8 pt-8 pb-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-9 h-9 bg-amber-500/10 text-amber-400 flex items-center justify-center rounded-2xl">
+                                <i class="fa-solid fa-mountain text-3xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold tracking-widest text-amber-400">СТАДИЯ 1</span>
+                                <h3 class="text-3xl font-semibold">Добыча бокситов</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="hideModal(1)" class="text-slate-400 hover:text-white text-3xl leading-none">&times;</button>
+                </div>
+                
+                <div class="mt-6 space-y-5 text-[15px]">
+                    <p class="text-slate-300">Бокситы — главная руда алюминия. В Казахстане их добывают открытым способом в <strong>Костанайской области</strong>.</p>
+                    
+                    <div>
+                        <div class="font-medium mb-2 text-sky-300">Месторождения:</div>
+                        <ul class="list-disc pl-5 text-slate-400 space-y-1 text-sm">
+                            <li>Торгайское бокситовое рудоуправление (Аркалык)</li>
+                            <li>Краснооктябрьское бокситовое рудоуправление (Лисаковск)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-slate-950 rounded-2xl p-5 text-sm">
+                        <div class="font-medium text-amber-300 mb-1">Что такое боксит?</div>
+                        <p class="text-slate-400">Смесь гидроксидов алюминия (Al(OH)₃, AlOOH) с примесями оксидов железа, кремния и титана. Содержание Al₂O₃ обычно 40–60%.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-slate-950 px-8 py-5 flex items-center justify-between text-sm border-t border-slate-800">
+                <div class="flex items-center gap-x-2 text-emerald-400">
+                    <i class="fa-solid fa-check"></i>
+                    <span class="font-medium">Открытый способ — самый дешёвый и безопасный</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Глинозём -->
+    <div id="modal-2" onclick="if (event.target.id === 'modal-2') hideModal(2)" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full overflow-hidden">
+            <div class="px-8 pt-8 pb-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-9 h-9 bg-emerald-500/10 text-emerald-400 flex items-center justify-center rounded-2xl">
+                                <i class="fa-solid fa-flask text-3xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold tracking-widest text-emerald-400">СТАДИЯ 2</span>
+                                <h3 class="text-3xl font-semibold">Получение глинозёма (Al₂O₃)</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="hideModal(2)" class="text-slate-400 hover:text-white text-3xl leading-none">&times;</button>
+                </div>
+                
+                <div class="mt-6">
+                    <p class="text-slate-300">На <strong>Павлодарском алюминиевом заводе</strong> боксит перерабатывают химическим способом — <strong>методом Байера</strong>.</p>
+                    
+                    <div class="my-6">
+                        <div class="text-xs uppercase tracking-widest text-emerald-400 mb-2 font-bold">КЛЮЧЕВЫЕ РЕАКЦИИ</div>
+                        
+                        <div class="space-y-3">
+                            <div class="chemical-equation text-sm">
+                                <div class="text-emerald-300 mb-0.5 text-xs">Выщелачивание:</div>
+                                Al₂O₃·nH₂O + 2NaOH → 2NaAlO₂ + (n+1)H₂O<br>
+                                <span class="text-[10px] text-slate-500">(под давлением 140–240 °C)</span>
+                            </div>
+                            
+                            <div class="chemical-equation text-sm">
+                                <div class="text-emerald-300 mb-0.5 text-xs">Осаждение гидроксида:</div>
+                                NaAlO₂ + 2H₂O → Al(OH)₃ + NaOH
+                            </div>
+                            
+                            <div class="chemical-equation text-sm">
+                                <div class="text-emerald-300 mb-0.5 text-xs">Прокаливание:</div>
+                                2Al(OH)₃ → Al₂O₃ + 3H₂O (при ~1200 °C)
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-xs bg-emerald-900/20 border border-emerald-800/50 text-emerald-300 px-4 py-3 rounded-2xl">
+                        В результате получают чистый белый порошок — <strong>глинозём</strong> (оксид алюминия Al₂O₃), который является сырьём для электролиза.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Электролиз -->
+    <div id="modal-3" onclick="if (event.target.id === 'modal-3') hideModal(3)" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full overflow-hidden">
+            <div class="px-8 pt-8 pb-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-9 h-9 bg-violet-500/10 text-violet-400 flex items-center justify-center rounded-2xl">
+                                <i class="fa-solid fa-bolt-lightning text-3xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold tracking-widest text-violet-400">СТАДИЯ 3</span>
+                                <h3 class="text-3xl font-semibold">Электролитическое получение алюминия</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="hideModal(3)" class="text-slate-400 hover:text-white text-3xl leading-none">&times;</button>
+                </div>
+                
+                <div class="mt-6 text-[15px]">
+                    <p class="text-slate-300">На <strong>Казахстанском электролизном заводе (КЭЗ)</strong> в Павлодаре глинозём растворяют в расплавленном криолите и подвергают электролизу по процессу <strong>Холла-Эру</strong>.</p>
+                    
+                    <div class="my-6">
+                        <div class="text-xs uppercase tracking-widest text-violet-400 mb-2 font-bold">ГЛАВНОЕ УРАВНЕНИЕ</div>
+                        <div class="chemical-equation text-base">
+                            2Al₂O₃ (в расплаве криолита) → 4Al (жидкий) + 3O₂<br>
+                            <span class="text-xs text-slate-400">(катод: Al³⁺ + 3e⁻ → Al ; анод: 2O²⁻ → O₂ + 4e⁻)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div class="bg-slate-950 p-4 rounded-2xl">
+                            <div class="font-medium mb-1">Температура</div>
+                            <div class="text-2xl font-semibold">~950 °C</div>
+                            <div class="text-xs text-slate-500">Расплав криолита Na₃AlF₆</div>
+                        </div>
+                        <div class="bg-slate-950 p-4 rounded-2xl">
+                            <div class="font-medium mb-1">Почему электролиз?</div>
+                            <div class="text-xs leading-snug text-slate-400">Алюминий — очень активный металл. Углерод не может восстановить его из оксида при обычных температурах (нужен электролиз).</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="px-8 py-5 bg-slate-950 border-t border-slate-800 text-xs flex items-center gap-x-2 text-violet-300">
+                <i class="fa-solid fa-info-circle"></i>
+                <span>Казахстанский алюминий имеет высокую чистоту и котируется на Лондонской бирже металлов.</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function tailwindInit() {
+            document.documentElement.style.setProperty('--accent', '#0ea5e9');
+        }
+        
+        function showStageModal(stage) {
+            const modal = document.getElementById(`modal-${stage}`);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+        
+        function hideModal(stage) {
+            const modal = document.getElementById(`modal-${stage}`);
+            if (modal) {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }
+        }
+        
+        function startProcessSimulation() {
+            const cards = document.querySelectorAll('.stage-card');
+            let i = 0;
+            
+            // Reset all cards
+            cards.forEach(card => card.classList.remove('active', 'border-sky-500', 'border-emerald-500', 'border-violet-500'));
+            
+            const interval = setInterval(() => {
+                if (i > 0) {
+                    cards[i-1].classList.remove('active', 'border-sky-500', 'border-emerald-500', 'border-violet-500');
+                }
+                
+                if (i < cards.length) {
+                    const card = cards[i];
+                    card.classList.add('active');
+                    
+                    if (i === 0) card.classList.add('border-sky-500');
+                    if (i === 1) card.classList.add('border-emerald-500');
+                    if (i === 2) card.classList.add('border-violet-500');
+                    
+                    // Scroll to card
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    
+                    // Show final message
+                    setTimeout(() => {
+                        const toast = document.createElement('div');
+                        toast.className = `fixed bottom-6 left-1/2 -translate-x-1/2 bg-emerald-600 text-white px-8 py-3.5 rounded-3xl shadow-xl flex items-center gap-x-3 text-sm font-medium z-[200]`;
+                        toast.innerHTML = `
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>Процесс завершён! Алюминий готов к использованию.</span>
+                        `;
+                        document.body.appendChild(toast);
+                        
+                        setTimeout(() => {
+                            toast.style.transition = 'all 0.4s ease';
+                            toast.style.opacity = '0';
+                            setTimeout(() => toast.remove(), 400);
+                        }, 2800);
+                    }, 600);
+                }
+            }, 1450);
+        }
+        
+        // Keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                document.querySelectorAll('.fixed').forEach(modal => {
+                    if (!modal.classList.contains('hidden')) {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                    }
+                });
+            }
+            
+            if (e.key.toLowerCase() === "?" && document.activeElement.tagName === "BODY") {
+                e.preventDefault();
+                startProcessSimulation();
+            }
+        });
+        
+        // Easter egg: press "k" for Kazakhstan info
+        let kCount = 0;
+        document.addEventListener('keypress', function(e) {
+            if (e.key.toLowerCase() === 'k') {
+                kCount++;
+                if (kCount === 3) {
+                    kCount = 0;
+                    const info = document.createElement('div');
+                    info.className = 'fixed bottom-6 right-6 bg-slate-800 border border-slate-700 px-5 py-3 rounded-2xl text-xs max-w-xs shadow-xl';
+                    info.innerHTML = `Казахстан производит алюминий с 2007 года на КЭЗ. Завод входит в топ-200 лучших алюминиевых предприятий мира по эффективности.`;
+                    document.body.appendChild(info);
+                    setTimeout(() => {
+                        info.style.transition = 'all .4s ease';
+                        info.style.opacity = '0';
+                        setTimeout(() => info.remove(), 300);
+                    }, 4200);
+                }
+            }
+        });
+        
+        // Init
+        function init() {
+            tailwindInit();
+            
+            // Optional: auto-highlight first card hint
+            setTimeout(() => {
+                const firstCard = document.querySelector('.stage-card');
+                if (firstCard) {
+                    firstCard.style.boxShadow = '0 0 0 3px rgba(14, 165, 233, 0.15)';
+                    setTimeout(() => {
+                        if (firstCard) firstCard.style.boxShadow = '';
+                    }, 2200);
+                }
+            }, 4200);
+            
+            // Make sure MathJax renders if needed (already in modals as text)
+            if (window.MathJax) {
+                // MathJax is loaded but we use plain text for simplicity
+            }
+            
+            console.log('%c[HTML] Интерактивная страница по алюминию Казахстана загружена', 'color:#64748b');
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
